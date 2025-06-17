@@ -1,0 +1,10 @@
+{
+    "LastCompletedStep":  "upload",
+    "ESP32Upload":  {
+                        "UploadStatus":  "success",
+                        "MAC":  "removed",
+                        "TargetPort":  "COM4",
+                        "ChipInfo":  "ESP32-D0WD-V3 (revision v3.1)",
+                        "UploadTime":  "2025-06-17T01:25:03Z"
+                    }
+}
