@@ -410,3 +410,10 @@ terraform.tfstate.backup
 # Local Development
 local.properties
 .local
+
+# Secrets and local device settings
+esp32_firmware/include/aws_certificates.h
+esp32_firmware/include/config.h
+aws-lambda/firebase-env.json
+*.pem
+*.key
