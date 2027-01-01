@@ -234,7 +234,7 @@ The project was built together with:
 - Abdelrahman Fawzy Abdelrahman Mohamed
 - Mohamed Sabry Elsaadwi
 
-Dr. Amira El-sonbaty is also listed on the team page of the app.
+Supervised by Dr. Amira El-sonbaty.
 
 ---
 
