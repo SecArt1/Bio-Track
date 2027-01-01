@@ -23,6 +23,7 @@
 - [Security](#security)
 - [Known Limitations](#limitations)
 - [Project Structure](#project-structure)
+- [Team](#team)
 
 ---
 
@@ -216,8 +217,29 @@ Bio-Track/
 
 ---
 
+<a id="team"></a>
+
+## 👥 Team
+
+[Mohamed Elawady](https://github.com/SecArt1) was responsible for the entire backend (Firebase and AWS) and the circuit board design.
+
+The project was built together with:
+
+- Aya Aymen Mansour Elsalamony
+- Aya Abbas Mohamed Abbas
+- Tuqa Elsaeed Ibrahim Elsaeed
+- Haneen Mohamed Siyaam
+- AbdELRhman Elsayed Ali Hefny
+- Abdelrahman Elsayed Mohamed Hamouda
+- Abdelrahman Fawzy Abdelrahman Mohamed
+- Mohamed Sabry Elsaadwi
+
+Dr. Amira El-sonbaty is also listed on the team page of the app.
+
+---
+
 <div align="center">
 
-**Built by [Mohamed Elawady](https://github.com/SecArt1)** · Higher Institute of Engineering and Technology, New Damietta
+**Team graduation project** · Higher Institute of Engineering and Technology, New Damietta
 
 </div>

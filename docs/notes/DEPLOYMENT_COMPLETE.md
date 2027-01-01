@@ -3,7 +3,7 @@
 ## 📊 **FINAL STATUS: SUCCESSFULLY DEPLOYED ✅**
 
 **Date**: June 15, 2025  
-**Status**: Production-ready AWS IoT infrastructure with working Lambda function
+**Status**: Prototype AWS IoT infrastructure with a working Lambda function. Since shut down
 
 ---
 
@@ -95,7 +95,7 @@ aws iot-data publish --topic biotrack/device/biotrack-device-001/status \
 
 ---
 
-## 📋 **PRODUCTION-READY COMPONENTS**
+## 📋 **DEPLOYED COMPONENTS (JUNE 2025)**
 
 | Component | Status | Details |
 |-----------|---------|---------|

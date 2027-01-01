@@ -7,7 +7,7 @@ Complete IoT health monitoring system with ESP32 firmware, Flutter mobile app, a
 
 ### 1. **Firebase Infrastructure** ✓
 - **Project Setup**: Firebase project "bio-track-de846" configured
-- **Security Rules**: Production-ready Firestore security rules deployed
+- **Security Rules**: Firestore security rules deployed. Several collections still need per-user ownership checks
 - **Database Indexes**: Optimized composite indexes for efficient queries
 - **Functions Code**: All cloud functions implemented and linting errors resolved
 
