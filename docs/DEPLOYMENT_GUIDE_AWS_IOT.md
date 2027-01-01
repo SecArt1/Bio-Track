@@ -29,7 +29,7 @@ aws configure
 ```powershell
 cd aws-lambda
 npm install
-.\deploy.ps1
+.\deployment\deploy.ps1
 ```
 
 **When prompted, enter:**
@@ -102,19 +102,6 @@ flutter pub get
 ```dart
 // Replace with your API endpoint from Step 1.4
 static const String _baseUrl = 'https://xxxxx.execute-api.us-east-1.amazonaws.com/prod';
-```
-
-### 3.3 Update App Routing (Optional)
-Add the new device pairing and testing screens to your app navigation:
-
-**In `lib/main.dart` or your routing file:**
-```dart
-import 'pages/device_pairing_clean.dart';
-import 'pages/device_testing_aws.dart';
-
-// Add routes
-'/device_pairing': (context) => DevicePairingScreen(),
-'/device_testing': (context) => DeviceTestingScreen(),
 ```
 
 ---

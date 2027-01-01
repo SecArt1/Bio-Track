@@ -7,6 +7,10 @@ param(
     [switch]$Verbose
 )
 
+# Settings and results live next to this script. Copy cloud-inventory.example.json to
+# cloud-inventory.json and set your region and function name first.
+Set-Location $PSScriptRoot
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
@@ -211,7 +215,7 @@ try {
     # Load configuration
     $inventoryPath = "cloud-inventory.json"
     if (-not (Test-Path $inventoryPath)) {
-        throw "Inventory file not found"
+        throw "cloud-inventory.json not found. Copy cloud-inventory.example.json and fill it in."
     }
     
     $inventory = Get-Content $inventoryPath -Raw -Encoding UTF8 | ConvertFrom-Json

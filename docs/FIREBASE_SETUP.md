@@ -20,12 +20,7 @@ The `lib/firebase_options.dart` file has been removed from this repository as it
    - Generate a new `lib/firebase_options.dart` file with your actual configuration
    - Set up platform-specific configurations
 
-3. **Alternative Manual Setup**:
-   If you prefer manual setup, copy `lib/firebase_options.dart.template` to `lib/firebase_options.dart` and replace the placeholder values with your actual Firebase configuration:
-   
-   - Get your config from Firebase Console > Project Settings > General
-   - Replace `YOUR_*_HERE` placeholders with actual values
-   - Never commit this file to version control
+Never commit this file to version control.
 
 ## Important Security Notes
 

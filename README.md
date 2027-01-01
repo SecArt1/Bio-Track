@@ -23,6 +23,7 @@
 - [Security](#security)
 - [Known Limitations](#limitations)
 - [Project Structure](#project-structure)
+- [Team](#team)
 
 ---
 
@@ -186,7 +187,8 @@ pio device monitor
 - [ ] Several Firestore collections only check that a user is signed in, and need per-user ownership checks
 - [ ] Over-the-air updates don't verify the server certificate
 - [ ] The MQTT module needs connecting to the real sensors
-- [ ] There are no meaningful automated tests
+- [ ] The app doesn't build from this repository yet: `lib/pages/device_pairing_screen.dart` and `lib/services/aws_iot_service.dart` are missing
+- [ ] Automated tests cover one app screen, and only two of the four Lambda test groups pass against the mock database
 
 ---
 
@@ -202,6 +204,7 @@ Bio-Track/
 │   └── test/              # Blood pressure test sketch
 ├── ☁️ aws-lambda/          # MQTT to Firestore bridge
 │   ├── deployment/        # CloudFormation and deploy scripts
+│   ├── docs/              # Step-by-step deployment guide
 │   └── tests/             # Test events and scripts
 ├── 🔥 functions/           # Firebase Cloud Functions
 ├── 📱 lib/                 # Flutter app
@@ -211,13 +214,34 @@ Bio-Track/
 │   ├── pages/             # Screens
 │   └── services/          # User service
 ├── 📜 scripts/             # Deployment and test scripts
-└── 📚 docs/                # Guides, notes and sample data
+└── 📚 docs/                # Setup and testing guides, sample data
 ```
+
+---
+
+<a id="team"></a>
+
+## 👥 Team
+
+[Mohamed Elawady](https://github.com/SecArt1) was responsible for the entire backend (Firebase and AWS) and the circuit board design.
+
+The project was built together with:
+
+- Aya Aymen Mansour Elsalamony
+- Aya Abbas Mohamed Abbas
+- Tuqa Elsaeed Ibrahim Elsaeed
+- Haneen Mohamed Siyaam
+- AbdELRhman Elsayed Ali Hefny
+- Abdelrahman Elsayed Mohamed Hamouda
+- Abdelrahman Fawzy Abdelrahman Mohamed
+- Mohamed Sabry Elsaadwi
+
+Supervised by Dr. Amira El-sonbaty.
 
 ---
 
 <div align="center">
 
-**Built by [Mohamed Elawady](https://github.com/SecArt1)** · Higher Institute of Engineering and Technology, New Damietta
+**Team graduation project** · Higher Institute of Engineering and Technology, New Damietta
 
 </div>

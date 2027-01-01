@@ -1,0 +1,7 @@
+{
+  "awsRegion": "your-aws-region",
+  "resources": {
+    "lambdaFunction": "biotrack-iot-bridge"
+  },
+  "testingProgress": {}
+}

@@ -244,7 +244,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -360,7 +359,6 @@ dist
 
 # Gatsby files
 .cache/
-public
 
 # Storybook build outputs
 .out
@@ -412,8 +410,11 @@ local.properties
 .local
 
 # Secrets and local device settings
+lib/firebase_options.dart
+.firebase/
 esp32_firmware/include/aws_certificates.h
 esp32_firmware/include/config.h
 aws-lambda/firebase-env.json
+scripts/tests/cloud-inventory.json
 *.pem
 *.key

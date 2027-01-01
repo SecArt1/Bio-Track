@@ -1,4 +1,8 @@
 # BioTrack Lambda Deployment Verification Script
+
+# Work from the aws-lambda folder, wherever the script is called from
+Set-Location (Split-Path $PSScriptRoot -Parent)
+
 Write-Host "=== BioTrack AWS Lambda Deployment Verification ===" -ForegroundColor Cyan
 Write-Host ""
 
@@ -10,12 +14,12 @@ if (Test-Path $packagePath) {
     Write-Host "  Package size: $([math]::Round($packageSize/1MB, 2)) MB" -ForegroundColor Gray
 } else {
     Write-Host "✗ Deployment package not found: $packagePath" -ForegroundColor Red
-    Write-Host "  Run package-lambda.ps1 first to create the deployment package" -ForegroundColor Yellow
+    Write-Host "  Run deployment/package-lambda.ps1 first to create the deployment package" -ForegroundColor Yellow
     exit 1
 }
 
 # Check if required files exist
-$requiredFiles = @("index.js", "package.json", "DEPLOYMENT_GUIDE_COMPLETE.md")
+$requiredFiles = @("index.js", "package.json", "docs/DEPLOYMENT_GUIDE_COMPLETE.md")
 foreach ($file in $requiredFiles) {
     if (Test-Path $file) {
         Write-Host "✓ $file exists" -ForegroundColor Green
@@ -48,7 +52,7 @@ Write-Host "   e) Create IoT Rules to trigger the Lambda function" -ForegroundCo
 Write-Host ""
 
 Write-Host "2. CloudFormation Deployment:" -ForegroundColor Yellow
-Write-Host "   a) Review cloudformation-template.yaml" -ForegroundColor White
+Write-Host "   a) Review deployment/cloudformation-template.yaml" -ForegroundColor White
 Write-Host "   b) Deploy stack with Firebase credentials as parameters" -ForegroundColor White
 Write-Host "   c) Update Lambda function code with biotrack-lambda.zip" -ForegroundColor White
 Write-Host ""
@@ -71,5 +75,5 @@ Write-Host "Response:  biotrack/device/test-device-01/responses" -ForegroundColo
 Write-Host "Commands:  biotrack/device/test-device-01/commands" -ForegroundColor Gray
 Write-Host ""
 
-Write-Host "📖 Complete deployment guide: DEPLOYMENT_GUIDE_COMPLETE.md" -ForegroundColor Green
+Write-Host "📖 Complete deployment guide: docs/DEPLOYMENT_GUIDE_COMPLETE.md" -ForegroundColor Green
 Write-Host "🚀 Ready for AWS Lambda deployment!" -ForegroundColor Green

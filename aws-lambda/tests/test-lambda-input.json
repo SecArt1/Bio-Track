@@ -6,7 +6,7 @@
       "eventTime": "2025-06-15T10:50:00.000Z",
       "eventName": "aws:iot:sql",
       "awsRegion": "eu-central-1",
-      "eventSourceARN": "arn:aws:iot:eu-central-1:removed:rule/biotrack_telemetry_rule",
+      "eventSourceARN": "arn:aws:iot:eu-central-1:123456789012:rule/biotrack_telemetry_rule",
       "messageAttributes": {},
       "messageId": "test-message-001",
       "timestamp": 1734262200000,

@@ -23,7 +23,7 @@ The BioTrack health monitoring system consists of:
 
 #### 1. Flash Firmware to ESP32
 ```bash
-cd "c:\Users\removed\Dev\G.P\gp\esp32_firmware"
+cd esp32_firmware
 pio run --target upload
 ```
 
@@ -88,16 +88,16 @@ SCL_PIN = 22
 DATA_PIN = 4
 
 // HX711 (Weight/Load Cell)
-DOUT_PIN = 5
-SCK_PIN = 18
+DOUT_PIN = 16
+SCK_PIN = 17
 
 // AD5940 (Bioimpedance)
-CS_PIN = 15
+CS_PIN = 5
 MOSI_PIN = 23
 MISO_PIN = 19
-SCK_PIN = 14
-RESET_PIN = 2
-INT_PIN = 27
+SCK_PIN = 18
+RESET_PIN = 25
+INT_PIN = 26
 ```
 
 ### WiFi Configuration:
@@ -113,7 +113,7 @@ Update `esp32_firmware/include/config.h`:
 
 ### Deploy Backend Services:
 ```bash
-cd "c:\Users\removed\Dev\G.P\gp\functions"
+cd functions
 npm install
 firebase deploy --only functions
 ```
@@ -130,7 +130,7 @@ firebase deploy --only functions
 
 ### Build and Test Flutter App:
 ```bash
-cd "c:\Users\removed\Dev\G.P\gp"
+# From the repository root
 flutter pub get
 flutter run
 ```

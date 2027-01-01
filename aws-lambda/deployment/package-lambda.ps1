@@ -8,6 +8,9 @@ param(
     [string]$S3Bucket = ""
 )
 
+# Work from the aws-lambda folder, wherever the script is called from
+Set-Location (Split-Path $PSScriptRoot -Parent)
+
 Write-Host "🚀 BioTrack Lambda Packaging & Deployment Script" -ForegroundColor Cyan
 Write-Host "=================================================" -ForegroundColor Cyan
 
@@ -46,7 +49,7 @@ if (!$SkipTests) {
     
     # Test 1: Basic functionality
     Write-Host "  📊 Testing basic ESP32 data processing..." -ForegroundColor Gray
-    node test-esp32-data.js
+    node tests/test-esp32-data.js
     if ($LASTEXITCODE -ne 0) {
         Write-Host "❌ Basic tests failed!" -ForegroundColor Red
         exit 1
@@ -54,8 +57,8 @@ if (!$SkipTests) {
     
     # Test 2: User-specific functionality
     Write-Host "  👤 Testing user-specific data storage..." -ForegroundColor Gray
-    if (Test-Path "test-user-functionality.js") {
-        node test-user-functionality.js
+    if (Test-Path "tests/test-user-functionality.js") {
+        node tests/test-user-functionality.js
         if ($LASTEXITCODE -ne 0) {
             Write-Host "❌ User-specific tests failed!" -ForegroundColor Red
             exit 1
@@ -186,7 +189,7 @@ Write-Host "======================" -ForegroundColor Green
 if (!$DeployToAWS) {
     Write-Host "📋 Manual Deployment Steps:" -ForegroundColor Cyan
     Write-Host "1. Upload biotrack-lambda.zip to AWS Lambda Console" -ForegroundColor White
-    Write-Host "2. Or use: .\package-lambda.ps1 -DeployToAWS -S3Bucket your-bucket-name" -ForegroundColor White
+    Write-Host "2. Or use: .\deployment\package-lambda.ps1 -DeployToAWS -S3Bucket your-bucket-name" -ForegroundColor White
     Write-Host ""
 }
 
