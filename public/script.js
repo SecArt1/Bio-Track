@@ -1,4 +1,3 @@
-// filepath: c:\Users\removed\Dev\G.P\gp\public\script.js
 document.addEventListener('DOMContentLoaded', function() {
 
     // --- FAQ Accordion ---

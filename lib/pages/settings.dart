@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:bio_track/pages/faq.dart';
+import 'package:bio_track/pages/FAQ.dart';
 import 'package:bio_track/pages/about.dart'; // Import about.dart
 import 'package:bio_track/forgotPassword.dart';
 import 'package:bio_track/logInPage.dart';

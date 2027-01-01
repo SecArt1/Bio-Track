@@ -7,8 +7,8 @@
     "test": "jest",
     "build": "npm run clean && npm run package",
     "clean": "if exist dist rmdir /s /q dist",
-    "package": "powershell Compress-Archive -Path . -DestinationPath biotrack-lambda.zip -Force -CompressionLevel Optimal",
-    "package-unix": "zip -r biotrack-lambda.zip . -x '*.git*' 'node_modules/.cache/*' 'test/*' '*.md'",
+    "package": "powershell Compress-Archive -Path index.js,package.json,node_modules -DestinationPath biotrack-lambda.zip -Force -CompressionLevel Optimal",
+    "package-unix": "zip -qr biotrack-lambda.zip index.js package.json node_modules",
     "install-deps": "npm install"
   },
   "dependencies": {

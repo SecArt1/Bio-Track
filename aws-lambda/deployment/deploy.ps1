@@ -9,6 +9,9 @@ param(
 
 $StackName = "$ProjectName-iot-stack"
 
+# Work from the aws-lambda folder, wherever the script is called from
+Set-Location (Split-Path $PSScriptRoot -Parent)
+
 Write-Host "🚀 Starting BioTrack AWS IoT deployment..." -ForegroundColor Green
 
 # Check if AWS CLI is installed
@@ -42,7 +45,7 @@ npm install
 # Test with mock Firebase first
 Write-Host "🧪 Running tests with mock Firebase..." -ForegroundColor Yellow
 $env:USE_MOCK_FIREBASE = "true"
-node test-esp32-data.js
+node tests/test-esp32-data.js
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Tests failed" -ForegroundColor Red
@@ -54,7 +57,7 @@ if (Test-Path "biotrack-lambda.zip") {
 }
 
 # Create zip file (Windows)
-Compress-Archive -Path ".\*" -DestinationPath "biotrack-lambda.zip" -Exclude @("*.git*", "node_modules\.cache\*", "test\*", "*.md", "deploy.ps1", "deploy.sh", "cloudformation-template.yaml")
+Compress-Archive -Path "index.js", "package.json", "node_modules" -DestinationPath "biotrack-lambda.zip"
 
 # Upload Lambda code to S3
 $S3Bucket = "$ProjectName-lambda-deployments-$(Get-Date -Format 'yyyyMMddHHmmss')"
@@ -65,7 +68,7 @@ aws s3 cp "biotrack-lambda.zip" "s3://$S3Bucket/biotrack-lambda.zip"
 # Deploy CloudFormation stack
 Write-Host "☁️ Deploying CloudFormation stack..." -ForegroundColor Blue
 aws cloudformation deploy `
-    --template-file cloudformation-template.yaml `
+    --template-file deployment/cloudformation-template.yaml `
     --stack-name $StackName `
     --parameter-overrides `
         "ProjectName=$ProjectName" `

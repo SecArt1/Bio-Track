@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide covers the complete deployment of the BioTrack AWS Lambda function that bridges AWS IoT Core data to Firebase Firestore. The deployment package (`biotrack-lambda.zip`) is ready for deployment.
+This guide covers the complete deployment of the BioTrack AWS Lambda function that bridges AWS IoT Core data to Firebase Firestore. Run all commands from the `aws-lambda` folder. Create the deployment package (`biotrack-lambda.zip`) first with `.\deployment\package-lambda.ps1`.
 
 ## Prerequisites
 
@@ -165,7 +165,7 @@ Create an IoT policy named `biotrack-device-policy`:
 
 #### Step 1: Prepare CloudFormation Template
 
-The `cloudformation-template.yaml` file is ready for deployment. You'll need to update the Lambda function code after stack creation.
+Use `deployment/cloudformation-template.yaml`. You'll need to update the Lambda function code after stack creation.
 
 #### Step 2: Deploy CloudFormation Stack
 
@@ -173,7 +173,7 @@ The `cloudformation-template.yaml` file is ready for deployment. You'll need to 
 # Using AWS CLI
 aws cloudformation create-stack \
   --stack-name biotrack-iot-stack \
-  --template-body file://cloudformation-template.yaml \
+  --template-body file://deployment/cloudformation-template.yaml \
   --parameters ParameterKey=FirebaseProjectId,ParameterValue=bio-track-de846 \
                ParameterKey=FirebasePrivateKey,ParameterValue="your_private_key" \
                ParameterKey=FirebaseClientEmail,ParameterValue="your_client_email" \
@@ -199,7 +199,7 @@ Set environment variable: `USE_MOCK_FIREBASE=true`
 Test with sample payload:
 ```powershell
 # From aws-lambda directory
-node test-esp32-data.js
+node tests/test-esp32-data.js
 ```
 
 ### Test 2: Firebase Emulator Mode
@@ -215,10 +215,7 @@ USE_MOCK_FIREBASE=false
 FIRESTORE_EMULATOR_HOST=localhost:8080
 ```
 
-3. Test with emulator:
-```powershell
-node test-real-firebase.js
-```
+3. Call the handler in `index.js` with one of the sample events in `tests/`. The `test-*.js` scripts always use mock Firebase, so they don't test the emulator.
 
 ### Test 3: Production Firebase Mode
 

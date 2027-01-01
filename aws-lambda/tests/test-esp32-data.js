@@ -1,7 +1,7 @@
 // Test script to simulate ESP32 data for the Lambda function
 // This simulates the data that would come from AWS IoT Core
 
-const handler = require('./index').handler;
+const handler = require('../index').handler;
 
 // Sample ESP32 telemetry data
 const sampleTelemetryEvent = {

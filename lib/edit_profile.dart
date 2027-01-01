@@ -332,7 +332,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 radius: 60,
                                 backgroundImage: _imageUrl != null
                                     ? NetworkImage(_imageUrl!)
-                                    : const AssetImage('assets/Dr. Amira.jpg')
+                                    : const AssetImage('assets/profile.png')
                                         as ImageProvider,
                               ),
                               Positioned(

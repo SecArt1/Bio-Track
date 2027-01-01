@@ -1,7 +1,7 @@
 // Comprehensive test for user-specific data storage functionality
 // Tests device-to-user linking and user-specific data storage
 
-const handler = require('./index').handler;
+const handler = require('../index').handler;
 
 // Test data for different scenarios
 const testData = {

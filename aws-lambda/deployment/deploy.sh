@@ -5,6 +5,9 @@
 
 set -e
 
+# Work from the aws-lambda folder, wherever the script is called from
+cd "$(dirname "$0")/.."
+
 PROJECT_NAME="biotrack"
 STACK_NAME="${PROJECT_NAME}-iot-stack"
 REGION="us-east-1"
@@ -33,7 +36,8 @@ echo
 # Create deployment package
 echo "📦 Creating Lambda deployment package..."
 npm install --production
-zip -r biotrack-lambda.zip . -x '*.git*' 'node_modules/.cache/*' 'test/*' '*.md' 'deploy.sh' 'cloudformation-template.yaml'
+rm -f biotrack-lambda.zip
+zip -qr biotrack-lambda.zip index.js package.json node_modules
 
 # Upload Lambda code to S3 (create bucket if it doesn't exist)
 S3_BUCKET="${PROJECT_NAME}-lambda-deployments-$(date +%s)"
@@ -44,7 +48,7 @@ aws s3 cp biotrack-lambda.zip s3://$S3_BUCKET/biotrack-lambda.zip
 # Deploy CloudFormation stack
 echo "☁️ Deploying CloudFormation stack..."
 aws cloudformation deploy \
-    --template-file cloudformation-template.yaml \
+    --template-file deployment/cloudformation-template.yaml \
     --stack-name $STACK_NAME \
     --parameter-overrides \
         ProjectName=$PROJECT_NAME \

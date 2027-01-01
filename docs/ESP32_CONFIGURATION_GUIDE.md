@@ -58,7 +58,7 @@ pio device monitor
 - ESP32 Development Board
 - MAX30102 Heart Rate/SpO2 Sensor (I2C: SDA=21, SCL=22)
 - DS18B20 Temperature Sensor (OneWire: Pin 4)
-- HX711 Load Cell Amplifier + Load Cell (DT=5, SCK=18)
+- HX711 Load Cell Amplifier + Load Cell (DT=16, SCK=17)
 - AD5941 BIA Sensor (SPI: MOSI=23, MISO=19, SCK=18, CS=5)
 
 ### Wiring Diagram
@@ -70,8 +70,10 @@ ESP32 Pin Layout:
 │ GPIO21 ──────── │ SDA (MAX30102, AD5941 secondary I2C)
 │ GPIO22 ──────── │ SCL (MAX30102, AD5941 secondary I2C)
 │ GPIO4  ──────── │ OneWire (DS18B20)
-│ GPIO5  ──────── │ HX711 DT + AD5941 CS
-│ GPIO18 ──────── │ HX711 SCK + AD5941 SCK
+│ GPIO5  ──────── │ AD5941 CS
+│ GPIO18 ──────── │ AD5941 SCK
+│ GPIO16 ──────── │ HX711 DT
+│ GPIO17 ──────── │ HX711 SCK
 │ GPIO23 ──────── │ AD5941 MOSI
 │ GPIO19 ──────── │ AD5941 MISO
 │ GPIO2  ──────── │ Status LED

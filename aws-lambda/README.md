@@ -4,31 +4,18 @@
 
 ```
 aws-lambda/
-├── 📦 Core Files
-│   ├── index.js                           # Main Lambda function
-│   ├── package.json                       # Node.js dependencies
-│   ├── package-lock.json                  # Dependency lock file
-│   └── biotrack-lambda.zip               # Deployment package (ready for AWS)
-│
-├── 🚀 Deployment
-│   ├── DEPLOYMENT_GUIDE_COMPLETE.md       # Complete deployment instructions
-│   ├── cloudformation-template.yaml       # AWS Infrastructure as Code
-│   ├── package-lambda.ps1                # Script to create deployment package
-│   └── check-deployment.ps1              # Verify deployment readiness
-│
-├── 🧪 Testing
-│   ├── test-esp32-data.js                # Test with mock Firebase
-│   └── test-real-firebase.js             # Test with Firebase emulator
-│
-├── 🔐 Configuration
-│   ├── firebase-service-account-template.json  # Firebase credentials template
-│   └── certificates/                     # AWS IoT device certificates
-│       ├── AmazonRootCA1.pem
-│       ├── biotrack-device-001-certificate.pem
-│       └── biotrack-device-001-private.key
-│
-└── 📄 Documentation
-    └── README.md                          # This file
+├── index.js                                # Lambda function
+├── package.json                            # Node.js dependencies
+├── firebase-service-account-template.json  # Layout of the Firebase credentials
+├── deployment/
+│   ├── cloudformation-template.yaml        # Full AWS setup, including API Gateway
+│   ├── cloudformation-simple.yaml          # Smaller setup: IoT Core and Lambda only
+│   ├── deploy.sh / deploy.ps1              # Create the AWS setup and upload the code
+│   ├── package-lambda.ps1                  # Build the deployment package
+│   └── check-deployment.ps1                # Check that everything needed is present
+├── docs/
+│   └── DEPLOYMENT_GUIDE_COMPLETE.md        # Step-by-step deployment guide
+└── tests/                                  # Test scripts and sample events
 ```
 
 ## 🚀 Quick Start
@@ -36,19 +23,16 @@ aws-lambda/
 ### 1. Test the Lambda Function
 ```powershell
 # Test with mock Firebase
-node test-esp32-data.js
-
-# Test with Firebase emulator (requires Firebase CLI)
-firebase emulators:start --only firestore
-node test-real-firebase.js
+npm install
+node tests/test-esp32-data.js
 ```
 
 ### 2. Deploy to AWS
 ```powershell
 # Check deployment readiness
-.\check-deployment.ps1
+.\deployment\check-deployment.ps1
 
-# Deploy manually or use CloudFormation (see DEPLOYMENT_GUIDE_COMPLETE.md)
+# Deploy manually or use CloudFormation (see docs/DEPLOYMENT_GUIDE_COMPLETE.md)
 ```
 
 ## 📊 Lambda Function Features
@@ -123,25 +107,19 @@ USE_MOCK_FIREBASE=true
 npm install
 
 # Create deployment package
-.\package-lambda.ps1
+.\deployment\package-lambda.ps1
 
 # Test locally
-node test-esp32-data.js
-
-# Start Firebase emulator
-firebase emulators:start --only firestore
-
-# Test with emulator
-node test-real-firebase.js
+node tests/test-esp32-data.js
 
 # Check deployment status
-.\check-deployment.ps1
+.\deployment\check-deployment.ps1
 ```
 
 ## 📚 Documentation
 
-- **[Complete Deployment Guide](DEPLOYMENT_GUIDE_COMPLETE.md)** - Step-by-step AWS deployment
-- **[CloudFormation Template](cloudformation-template.yaml)** - Infrastructure as Code
+- **[Complete Deployment Guide](docs/DEPLOYMENT_GUIDE_COMPLETE.md)** - Step-by-step AWS deployment
+- **[CloudFormation Template](deployment/cloudformation-template.yaml)** - Infrastructure as Code
 - **[Firebase Template](firebase-service-account-template.json)** - Service account setup
 
 ## 🔒 Security Notes
@@ -168,10 +146,6 @@ node test-real-firebase.js
 5. **Check Firebase connectivity** and permissions
 
 ---
-
-**Status**: ✅ Ready for AWS deployment  
-**Package**: `biotrack-lambda.zip` (34.1 MB)  
-**Last Updated**: June 15, 2025
 
 ## Architecture Overview
 
@@ -240,9 +214,9 @@ Flutter App → QR Code/Pairing Code → ESP32 → AWS IoT → Lambda → Fireba
 ```bash
 cd aws-lambda
 npm install
-./deploy.sh  # Linux/Mac
+./deployment/deploy.sh  # Linux/Mac
 # or
-.\deploy.ps1  # Windows PowerShell
+.\deployment\deploy.ps1  # Windows PowerShell
 ```
 
 ### Step 2: Configure ESP32
@@ -378,7 +352,7 @@ For support and maintenance:
 
 ```bash
 # Deploy AWS infrastructure
-cd aws-lambda && ./deploy.sh
+cd aws-lambda && ./deployment/deploy.sh
 
 # Update Lambda function code
 aws lambda update-function-code --function-name biotrack-iot-bridge --zip-file fileb://biotrack-lambda.zip
